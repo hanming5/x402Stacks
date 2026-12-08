@@ -483,16 +483,19 @@ export function assetToV2(tokenType: TokenType, tokenContract?: TokenContract): 
  * Returns the token type and optionally the contract info
  */
 export function assetFromV2(asset: string): { tokenType: TokenType; tokenContract?: TokenContract } {
+  // Symbols are matched case-insensitively ("sBTC" and "SBTC" are both used)
+  const symbol = asset.toUpperCase();
+
   // Check for native STX
-  if (asset === 'STX') {
+  if (symbol === 'STX') {
     return { tokenType: 'STX' };
   }
 
   // Check for known token symbols
-  if (asset === 'SBTC') {
+  if (symbol === 'SBTC') {
     return { tokenType: 'sBTC' };
   }
-  if (asset === 'USDCX') {
+  if (symbol === 'USDCX') {
     return { tokenType: 'USDCx' };
   }
 

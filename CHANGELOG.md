@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## [Unreleased]
+
+### Fixed
+
+- `assetFromV2` now matches the `STX`, `SBTC` and `USDCX` symbols case-insensitively. A V2 payment requirement with `asset: "sBTC"` or `"USDCx"` was treated as STX, so the client signed a native STX transfer instead of a SIP-010 token transfer and the facilitator rejected it.
+
 ## [2.1.0] - 2026-10-01
 
 ### Added
